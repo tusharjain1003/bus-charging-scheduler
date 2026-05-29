@@ -38,6 +38,7 @@ build/
 
 # Assignment PDF
 ASSIGNMENT.pdf
+exponent-energy-task.pdf
 
 # LibreOffice / OpenDocument lock files (created while file is open, e.g. .~lock.Task_Backlog.csv#)
 .~lock.*#
