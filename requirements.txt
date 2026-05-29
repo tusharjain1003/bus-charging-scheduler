@@ -1,0 +1,6 @@
+# Bus Charging Scheduler — Python dependencies
+# Pinned to the exact versions used in development.
+# PyArrow is bundled with Streamlit — no need to list it separately.
+
+streamlit==1.50.0
+pandas==2.3.3

@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#1f77b4"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f0f2f6"
+textColor = "#262730"
+font = "sans serif"
+
+[server]
+# Streamlit Cloud sets headless automatically — these defaults are safe
+headless = true
+enableCORS = true
+enableXsrfProtection = true
+
+[browser]
+# Disable usage telemetry on Cloud
+gatherUsageStats = false
