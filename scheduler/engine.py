@@ -52,14 +52,6 @@ def _bus_direction(bus: Bus, scenario: Scenario) -> str:
     return "BK" if origin_idx < dest_idx else "KB"
 
 
-def _operator_weight_is_dominant(scenario: Scenario) -> bool:
-    """Return True when operator fairness is the leading configured objective."""
-    return (
-        scenario.weights.operator > scenario.weights.individual
-        and scenario.weights.operator > scenario.weights.overall
-    )
-
-
 # ---------------------------------------------------------------------------
 # Timeline simulation for a given plan
 # ---------------------------------------------------------------------------
@@ -94,15 +86,6 @@ def _simulate_plan(
     # current_time tracks when the bus is free (starts at departure)
     current_time: float = bus.departure_min
 
-    for station in plan:
-        # Physics-only arrival at this station from current_time position
-        # (current_time after the previous charge end, or departure for first stop)
-        # We need to know where the bus currently "is" — which is the previous node.
-        # For simplicity, compute arrival = current_time + travel from previous stop.
-        # Track the previous node through the loop.
-        pass
-
-    # Simpler re-implementation using cumulative position arithmetic:
     # After each charge, the bus's "time" = end_min; its position = station.
     current_time = float(bus.departure_min)
     prev_node = bus.origin
@@ -251,16 +234,8 @@ def schedule(scenario: Scenario) -> ScheduleResult:
                     best_arrival = _compute_arrival(bus, best_events, scenario)
                     if arrival < best_arrival:
                         is_better = True
-                    elif arrival == best_arrival:
-                        # If operator fairness is the dominant objective, use
-                        # the opposite stable plan order for exact ties.  These
-                        # plans are equal on the objective; this lets Scenario 4
-                        # visibly move when the operator slider is raised.
-                        if _operator_weight_is_dominant(scenario) and plan > best_plan:
-                            is_better = True
-                        # Final tie-break: lexicographic plan order
-                        elif plan < best_plan:
-                            is_better = True
+                    elif arrival == best_arrival and plan < best_plan:
+                        is_better = True
 
             if is_better:
                 best_plan = plan

@@ -12,7 +12,7 @@ Usage:
     log.rule_check("H1 No Overload", station="A", chargers=2, buses=4, status="PASS")
     log.schedule("bus-BK-01", station="A", wait=0, start="21:00", end="21:25")
     log.metric("Total objective", value=4579.3)
-    log.success("All 105 tests passed")
+    log.success("All 104 tests passed")
     log.warn("Operator fairness weight is zero — S2 inactive")
     log.error("Hard rule H1 violated at station B")
 

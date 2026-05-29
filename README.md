@@ -172,7 +172,7 @@ Open `http://localhost:8501`.
 pytest
 ```
 
-Current suite: **105 tests**.
+Current suite: **104 tests**.
 
 Coverage highlights:
 
